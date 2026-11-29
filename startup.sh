@@ -37,5 +37,5 @@ printf "0" > ${BASH_SOURCE%/*}/.count_playlist
 #start video playback
 while true
 do
-	/usr/bin/python ${BASH_SOURCE%/*}/play_youtube.py
+	/usr/bin/python3 ${BASH_SOURCE%/*}/play_youtube.py
 done
