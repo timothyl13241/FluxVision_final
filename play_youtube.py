@@ -4,6 +4,8 @@ import os
 import sys
 import time
 import subprocess
+import configparser
+import dashboard
 
 abs_path = os.path.dirname(os.path.abspath(__file__)) + "/"
 
@@ -13,5 +15,9 @@ if __name__ == '__main__':
     # Write title to file for ticker
     with open(abs_path + ".title_txt", "w") as tf:
         tf.write(title)
+    config = configparser.ConfigParser()
+    config.read(abs_path + "config.txt")
+    if config.get("FluxVision Config", "dashboard", fallback="n").lower() == "y":
+        dashboard.update(title)
     # Play video
     subprocess.call(["omxplayer", video_file])
