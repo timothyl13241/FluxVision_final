@@ -32,7 +32,7 @@ printf "0" > ${BASH_SOURCE%/*}/.count_video
 printf "0" > ${BASH_SOURCE%/*}/.count_playlist
 
 #start volume knob (uncomment this line if you are using a volume knob)
-#sudo /usr/bin/python ${BASH_SOURCE%/*}/volume.py &
+#sudo /usr/bin/python3 ${BASH_SOURCE%/*}/volume.py &
 
 #start video playback
 while true
