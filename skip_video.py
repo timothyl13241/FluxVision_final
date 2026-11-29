@@ -5,6 +5,13 @@ import RPi.GPIO as GPIO
 from evdev import uinput, ecodes as e
 import time
 
+GPIO.setmode(GPIO.BCM)
+GPIO.setwarnings(False)
+GPIO.setup(21, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+GPIO.setup(13, GPIO.OUT)
+GPIO.output(13, True)
+prev_inp = 1
+
 def skip_video(PinNr):
     global prev_inp
 
