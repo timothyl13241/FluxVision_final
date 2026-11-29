@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # -*- coding: utf-8 -*-
-import os, sys, datetime, time, subprocess
+import os, datetime, time, subprocess
 
 #get absolute path of this script (necessary because it's being called, indirectly, from rc.local)
 abs_path = os.path.dirname(os.path.abspath(__file__)) + "/"
@@ -8,7 +8,10 @@ abs_path = os.path.dirname(os.path.abspath(__file__)) + "/"
 def get_process_time(output):
     # based on script by Daniel G
     # https://stackoverflow.com/questions/2598145/how-to-retrieve-the-process-start-time-or-uptime-in-python
-    pid = str(int(subprocess.check_output(["pgrep","-of","startup.sh"])))
+    try:
+        pid = str(int(subprocess.check_output(["pgrep","-of","startup.sh"])))
+    except subprocess.CalledProcessError:
+        return "Unknown"
 
     proc = subprocess.Popen(['ps','-eo','pid,etime'], stdout=subprocess.PIPE)
     # get data from stdout
@@ -27,7 +30,7 @@ def get_process_time(output):
             pass # ignore it
     else:
         print("Process PID", pid, "doesn't seem to exist!")
-        sys.exit(0)
+        return "Unknown"
     pidInfo = [result.decode('utf-8').split()[1] for result in results
         if result.decode('utf-8').split()[0] == pid][0]
     pidInfo = pidInfo.partition("-")
@@ -81,12 +84,14 @@ def get_num_videos_played():
         with open(abs_path + '.count_video') as count_videos:
             num_videos_played = count_videos.read()
         return num_videos_played
+    return "0"
 
 def get_num_playlist_playthroughs():
     if os.path.isfile(abs_path + '.count_playlist'):
         with open(abs_path + '.count_playlist') as count_playlist:
             num_playlist_playthroughs = count_playlist.read()
         return num_playlist_playthroughs
+    return "0"
 
 def update(video_title):
     with open('/tmp/motd.tmp', 'w') as dashboard_text:
