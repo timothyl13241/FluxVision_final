@@ -11,8 +11,10 @@ abs_path = os.path.dirname(os.path.abspath(__file__)) + "/"
 def get_video(url):
     subprocess.run([
         'yt-dlp',
-        '--format', 'bestvideo+bestaudio/best',
+        '--format', 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]',
+        '--merge-output-format', 'mp4',
         '--output', abs_path + 'video.mp4',
+        '--force-overwrites',
         '--no-playlist',
         url
     ], check=True)
